@@ -235,82 +235,6 @@
 
         .nav__links {
             display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav__link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav__link::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-coral);
-            transition: width 0.3s var(--ease-out-expo);
-        }
-
-        .nav__link:hover {
-            color: var(--text-primary);
-        }
-
-        .nav__link:hover::after {
-            width: 100%;
-        }
-
-        .nav__toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            z-index: 1001;
-        }
-
-        .nav__toggle span {
-            width: 24px;
-            height: 2px;
-            background: var(--text-primary);
-            transition: all 0.3s ease;
-            border-radius: 2px;
-        }
-
-        .nav__toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        .nav__toggle.active span:nth-child(2) {
-            opacity: 0;
-            transform: translateX(-10px);
-        }
-
-        .nav__toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(5px, -5px);
-        }
-
-        /* ═══════════════════════════════════════════════════════════
-           RESPONSIVE - MOBILE FIRST
-           ═══════════════════════════════════════════════════════════ */
-        
-        .nav__toggle {
-            display: none;
-        }
-
-        .nav__links {
-            display: flex;
             flex-direction: column;
             position: fixed;
             top: 60px;
@@ -353,16 +277,8 @@
             background: rgba(255, 107, 53, 0.15);
         }
 
-        /* ═══════════════════════════════════════════════════════════
-           RESPONSIVE - MOBILE FIRST
-           ═══════════════════════════════════════════════════════════ */
-        
-        /* Mobile Navigation */
-        @media (min-width: 769px) {
-            .nav__toggle {
-                display: none;
-            }
-
+        /* Desktop override */
+        @media (min-width: 768px) {
             .nav__links {
                 display: flex;
                 flex-direction: row;
@@ -373,18 +289,93 @@
                 gap: 2.5rem;
             }
 
+            .nav__links li {
+                width: auto;
+                display: inline;
+            }
+
             .nav__link {
+                display: inline;
                 font-size: 0.875rem;
+                font-weight: 500;
                 padding: 0;
                 border: none;
                 text-align: left;
+                color: var(--text-secondary);
             }
 
             .nav__link:hover {
                 background: transparent;
+                color: var(--text-primary);
             }
         }
 
+        .nav__toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 1001;
+        }
+
+        .nav__toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav__toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav__toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .nav__toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .nav__link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-coral);
+            transition: width 0.3s var(--ease-out-expo);
+        }
+
+        .nav__link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav__link:hover::after {
+            width: 100%;
+        }
+
+
+            RESPONSIVE - MOBILE FIRST
+            ═══════════════════════════════════════════════════════════ */
+        
         @media (max-width: 768px) {
             .nav {
                 padding: 1rem 1.5rem;
@@ -649,17 +640,19 @@
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 4rem;
-            align-items: start;
+            align-items: center;
         }
 
         .about__text {
             font-size: 1.125rem;
             line-height: 1.8;
             color: var(--text-secondary);
+            text-align: left;
         }
 
         .about__text p {
             margin-bottom: 1.5rem;
+            text-align: inherit;
         }
 
         .about__text strong {
@@ -670,6 +663,78 @@
         .about__text .highlight {
             color: var(--accent-coral);
             font-weight: 500;
+        }
+        
+        /* AI Highlight Box - Animated Gradient Border */
+        .about-ai-highlight {
+            position: relative;
+            background: #0d0d12;
+            padding: 1.75rem 2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .about-ai-highlight::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 2px;
+            background: linear-gradient(90deg, #FF6B35, #8b5cf6, #FF6B35);
+            background-size: 200% 100%;
+            animation: gradient-shift 3s ease-in-out infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .about-ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-violet));
+            color: var(--void-black);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.6); }
+        }
+
+        .about-ai-badge svg {
+            stroke: var(--void-black);
+        }
+
+        .about-ai-highlight p {
+            margin-bottom: 0;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .about-ai-highlight strong {
+            color: var(--accent-coral);
+        }
+
+        .about-ai-highlight .highlight {
+            color: var(--accent-coral);
+            font-weight: 600;
         }
 
         .stats {
@@ -945,6 +1010,29 @@
             margin: 0 auto;
         }
 
+        /* Normalize tech icon sizes - ALL icons exactly same size */
+        .tech-item__icon {
+            width: 72px;
+            height: 72px;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .tech-item__icon img {
+            width: 100%;
+            height: 100%;
+            max-width: 64px;
+            max-height: 64px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            transition: filter 0.3s ease;
+        }
+
         .tech-item {
             display: flex;
             flex-direction: column;
@@ -980,24 +1068,8 @@
             opacity: 0.15;
         }
 
-        .tech-item__icon {
-            width: 64px;
-            height: 64px;
-            position: relative;
-            z-index: 1;
-            transition: transform 0.4s var(--ease-out-expo);
-        }
-
         .tech-item:hover .tech-item__icon {
-            transform: scale(1.2) rotate(5deg);
-        }
-
-        .tech-item__icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-            transition: filter 0.3s ease;
+            transform: scale(1.15) rotate(5deg);
         }
 
         .tech-item:hover .tech-item__icon img {
@@ -1005,7 +1077,7 @@
         }
 
         .tech-item__name {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-secondary);
             text-align: center;
@@ -1014,11 +1086,94 @@
             transition: color 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            min-width: 80px;
         }
 
         .tech-item:hover .tech-item__name {
             color: var(--accent-coral);
             text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+        
+        /* AI Tools - Estilos destacados */
+        .tech-item--featured {
+            position: relative;
+            overflow: visible;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--void-surface), var(--void-surface)) padding-box,
+                        linear-gradient(135deg, var(--accent-coral), var(--accent-violet)) border-box;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.2), inset 0 0 20px rgba(255, 107, 53, 0.05);
+            animation: ai-pulse 3s ease-in-out infinite;
+        }
+        
+        .tech-item--featured::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-violet));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(15px);
+            animation: ai-glow 3s ease-in-out infinite;
+        }
+        
+        .tech-item--featured::after {
+            content: 'AI';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-violet));
+            color: var(--void-black);
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 0.25rem 0.5rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Featured items - same icon size as regular items */
+        .tech-item--featured .tech-item__icon {
+            width: 72px;
+            height: 72px;
+            aspect-ratio: 1/1;
+        }
+        
+        .tech-item--featured .tech-item__icon img {
+            max-width: 64px;
+            max-height: 64px;
+        }
+        
+        .tech-item--featured .tech-item__name {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            min-width: 80px;
+        }
+        
+        .tech-item--featured:hover {
+            transform: translateY(-16px) scale(1.12);
+            box-shadow: 0 30px 60px rgba(255, 107, 53, 0.4), 0 0 60px rgba(255, 107, 53, 0.3);
+        }
+        
+        .tech-item--featured:hover::before {
+            opacity: 0.8;
+            filter: blur(20px);
+        }
+        
+        @keyframes ai-pulse {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(255, 107, 53, 0.2), inset 0 0 20px rgba(255, 107, 53, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 107, 53, 0.35), inset 0 0 25px rgba(255, 107, 53, 0.1);
+            }
+        }
+        
+        @keyframes ai-glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
         }
 
         .tech-categories {
@@ -1102,21 +1257,21 @@
         }
 
         .project-featured__header {
-            padding: 3rem;
+            padding: 2rem;
             background: linear-gradient(135deg, var(--void-surface) 0%, var(--void-elevated) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 3rem;
+            gap: 2rem;
             position: relative;
         }
 
         .project-featured__tech-icon {
-            width: 100px;
-            height: 100px;
+            width: 80px;
+            height: 80px;
             background: var(--void-elevated);
-            border-radius: 24px;
-            padding: 16px;
+            border-radius: 20px;
+            padding: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1131,6 +1286,105 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .project-featured__tech-icon--small {
+            width: 60px;
+            height: 60px;
+            padding: 8px;
+        }
+
+        .project-featured__ai-tools {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 1rem;
+        }
+
+        .project-featured__ai-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-coral);
+            font-weight: 700;
+        }
+
+        .project-featured__ai-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .project-featured__ai-icon {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: var(--void-elevated);
+            border-radius: 20px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--void-surface), var(--void-surface)) padding-box,
+                        linear-gradient(135deg, var(--accent-coral), var(--accent-violet)) border-box;
+            box-shadow: 0 0 25px rgba(255, 107, 53, 0.15), inset 0 0 15px rgba(255, 107, 53, 0.05);
+            animation: ai-pulse-project 3s ease-in-out infinite;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .project-featured__ai-icon::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-violet));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.4;
+            filter: blur(12px);
+            animation: ai-glow-project 3s ease-in-out infinite;
+        }
+
+        .project-featured__ai-icon::after {
+            content: 'AI';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-violet));
+            color: var(--void-black);
+            font-size: 0.55rem;
+            font-weight: 800;
+            padding: 0.2rem 0.4rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 2px 10px rgba(255, 107, 53, 0.4);
+        }
+
+        .project-featured__ai-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .project-featured__ai-icon:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        @keyframes ai-pulse-project {
+            0%, 100% {
+                box-shadow: 0 0 25px rgba(255, 107, 53, 0.15), inset 0 0 15px rgba(255, 107, 53, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 107, 53, 0.25), inset 0 0 20px rgba(255, 107, 53, 0.1);
+            }
+        }
+
+        @keyframes ai-glow-project {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.7; }
         }
 
         .project-featured__badge {
@@ -1196,6 +1450,8 @@
         }
 
         .feature-item svg {
+            width: 20px;
+            height: 20px;
             color: var(--accent-coral);
             flex-shrink: 0;
         }
@@ -1490,7 +1746,7 @@
             }
         }
 
-        /* Tech Grid */
+        /* Tech Grid - Tablet */
         @media (max-width: 900px) {
             .tech-grid {
                 grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
@@ -1502,11 +1758,18 @@
             }
             
             .tech-item__icon {
-                width: 48px;
-                height: 48px;
+                width: 56px;
+                height: 56px;
+                aspect-ratio: 1/1;
+            }
+            
+            .tech-item__icon img {
+                max-width: 48px;
+                max-height: 48px;
             }
         }
 
+        /* Tech Grid - Mobile */
         @media (max-width: 480px) {
             .tech-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -1517,12 +1780,23 @@
             }
             
             .tech-item__icon {
-                width: 40px;
-                height: 40px;
+                width: 48px;
+                height: 48px;
+                aspect-ratio: 1/1;
+            }
+            
+            .tech-item__icon img {
+                max-width: 40px;
+                max-height: 40px;
             }
             
             .tech-item__name {
-                font-size: 0.7rem;
+                font-size: 0.65rem;
+                min-width: 60px;
+            }
+            
+            .tech-item--featured .tech-item__name {
+                font-size: 0.65rem;
             }
         }
 
@@ -1809,16 +2083,25 @@
                 <div class="about__grid">
                     <div class="about__text reveal">
                         <p>
-                            Soy un desarrollador <strong>joven pero con hambre de aprender</strong>. Tengo 21 años y desde que escribí mis primeras líneas de código, supe que esto era lo mío.
+                            Desarrollador de software con una clara vocación tecnológica desde sus inicios, actualmente especializado en <strong>.NET</strong>, <strong>NestJS</strong>, <strong>Angular</strong> y <strong>Java con Spring Boot</strong>. A pesar de mi perfil joven, aporto una fuerte mentalidad de crecimiento, aprendizaje continuo y una implicación real en cada proyecto en el que participo.
                         </p>
+                        
+                        <div class="about-ai-highlight">
+                            <div class="about-ai-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                                AI-First Developer
+                            </div>
+                            <p>
+                                Actualmente estoy profundizando en el <strong>desarrollo impulsado por inteligencia artificial</strong>, adoptando metodologías avanzadas como <span class="highlight">Spec-Driven Development (SDD)</span> y trabajando con herramientas como <strong>OpenCode</strong> y <strong>ClaudeCode</strong>. Además, aplico enfoques modernos como el uso de <span class="highlight">subagentes</span> y <span class="highlight">prompt engineering</span> para optimizar flujos de desarrollo y construir soluciones más eficientes.
+                            </p>
+                        </div>
+                        
                         <p>
-                            Lo que me diferencia? <span class="highlight">La calma bajo presión</span>. He trabajado en entornos donde las cosas se ponen complicadas, y siempre mantengo la cabeza fría. La responsabilidad no es solo una palabra para mí — es mi forma de trabajar.
+                            Me diferencio por mi capacidad para trabajar con eficacia bajo presión, manteniendo siempre un enfoque analítico y resolutivo incluso en entornos complejos. Entiendo la responsabilidad como un principio operativo, no como un concepto teórico, lo que se traduce en compromiso, fiabilidad y orientación a resultados.
                         </p>
+                        
                         <p>
-                            Me adapto rápido, aprendo rápido, y sobre todo: <span class="highlight">me gusta lo que hago</span>. Eso hace que las noches debugueando código sean simplemente "el trabajo" y no una carga.
-                        </p>
-                        <p>
-                            Mi objetivo no es ocupar un seat. Mi objetivo es <strong>construir cosas que importen</strong> junto a personas que sepan lo que hacen.
+                            Me adapto con rapidez a nuevos contextos, aprendo de forma constante y disfruto profundamente del proceso de desarrollo, lo que refuerza mi productividad y atención al detalle. Mi objetivo profesional es claro: contribuir al desarrollo de soluciones relevantes, colaborando con equipos de alto nivel técnico y participando en proyectos que generen un impacto real.
                         </p>
                     </div>
                     
@@ -1895,7 +2178,22 @@
                     <p class="section-subtitle">Stack moderno para desarrollo full stack.</p>
                 </div>
                 
-                <div class="tech-grid reveal">
+                <div class="tech-grid tech-grid--ai-first reveal">
+                    <!-- AI Coding Tools - First position -->
+                    <div class="tech-item tech-item--featured">
+                        <div class="tech-item__icon">
+                            <img src="icons/preview-opencode-logo-light-B5i-Y4z2.png" alt="OpenCode">
+                        </div>
+                        <span class="tech-item__name">OpenCode</span>
+                    </div>
+                    
+                    <div class="tech-item tech-item--featured">
+                        <div class="tech-item__icon">
+                            <img src="icons/icons8-claude-ai-48.png" alt="Claude Code">
+                        </div>
+                        <span class="tech-item__name">Claude Code</span>
+                    </div>
+                    
                     <div class="tech-item">
                         <div class="tech-item__icon">
                             <img src="icons/icons8-nestjs-48.png" alt="NestJS">
@@ -2017,6 +2315,79 @@
                     <h2 class="section-title">Proyectos</h2>
                     <p class="section-subtitle">El proyecto que lo cambió todo.</p>
                 </div>
+                
+                <!-- TechFinder Pro - New Featured Project -->
+                <article class="project-featured reveal" style="margin-bottom: 3rem;">
+                    <div class="project-featured__badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        Proyecto estrella
+                    </div>
+                    
+                    <div class="project-featured__header">
+                        <div class="project-featured__tech-icon">
+                            <img src="icons/nextjs.png" alt="Next.js">
+                        </div>
+                        <div class="project-featured__tech-icon">
+                            <img src="icons/icons8-reaccionar-48.png" alt="React">
+                        </div>
+                    </div>
+                    <div class="project-featured__ai-tools">
+                        <span class="project-featured__ai-label">Desarrollo con IA</span>
+                        <div class="project-featured__ai-icons">
+                            <div class="project-featured__ai-icon">
+                                <img src="icons/preview-opencode-logo-light-B5i-Y4z2.png" alt="OpenCode">
+                            </div>
+                            <div class="project-featured__ai-icon">
+                                <img src="icons/icons8-claude-ai-48.png" alt="Claude Code">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-featured__content">
+                        <h3 class="project-featured__title">TechFinder Pro</h3>
+                        <p class="project-featured__subtitle">Meta-Search Engine para Tecnología</p>
+                        <p class="project-featured__description">
+                            Motor de búsqueda multi-fuente que compara precios en eBay, Amazon y Google Shopping. 
+                            Incluye autenticación, historial de precios, alertas por email y sistema de favoritos. 
+                            Demuestra capacidad para arquitecturas complejas con cache Redis, APIs externas y 
+                            procesamiento asíncrono.
+                        </p>
+                        
+                        <div class="project-featured__features">
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                                </svg>
+                                <span>Búsqueda multi-fuente simultánea</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+                                </svg>
+                                <span>Historial y comparación de precios</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                <span>Alertas automáticas por email</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                <span>Auth con NextAuth + Supabase</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-featured__links">
+                            <a href="https://github.com/rubenvg16/techfinder-pro" class="project-link project-link--primary" target="_blank" rel="noopener noreferrer">
+                                <img src="icons/icons8-github-100.png" alt="GitHub">
+                                Ver en GitHub
+                            </a>
+                        </div>
+                    </div>
+                </article>
                 
                 <article class="project-featured reveal">
                     <div class="project-featured__badge">
