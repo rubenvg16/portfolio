@@ -1,0 +1,13 @@
+# 02 · Referencias — Qué tomar y qué dejar fuera
+ 
+**Dirección: escaparate creativo y expresivo.** Una primera vista limpia y llamativa, un menú a pantalla completa, mucho aire, escala tipográfica grande y animaciones limpias que responden al scroll y al hover. La tabla convierte las impresiones del titular en criterios propios, no en instrucciones para copiar sitios enteros.
+ 
+**Alcance de la comprobación:** las tres webs se abrieron y se leyó su texto y su estructura. Eso **no** verifica la composición visual, las fuentes, los colores reales, el hover ni el movimiento, y lo que no se pudo ver se marca como «no verificado». Los enlaces de esta tabla son material interno del brief, no destinos del portfolio.
+ 
+## Tabla de referencias
+ 
+| Referencia | Qué toma el titular de su observación | Qué descartar | Cómo se aplicó en la versión aprobada | Comprobado |
+|---|---|---|---|---|
+| [La Haute Société](https://www.lahautesociete.com/) | El menú, el aire entre las letras, la limpieza de las animaciones y cómo reaccionan los elementos al hacer scroll. | La numeración del menú (01, 02, 03…). | Encabezado sin barra; menú a pantalla completa con enlaces gigantes que suben desde una máscara y se atenúan entre sí al pasar el ratón; revelados al scroll en todos los bloques; tracking cerrado en titulares y abierto en el texto. | Texto y estructura: botón «Menu» y enlaces numerados 01–04 con subniveles. Menú abierto, tipografía y movimiento: **no verificado**. |
+| [Cuberto](https://cuberto.com/) | El aire, la limpieza visual y las animaciones al hacer scroll. | El predominio del blanco y negro, y copiar sus acabados al pie de la letra. | Márgenes generosos, titulares enormes, tarjetas grandes de proyecto con revelado por recorte y una burbuja «Ver caso» que sigue al cursor, y el color coral y amarillo sobre una base ciruela. | Texto y estructura: bloque de servicios con una imagen por servicio, lista de proyectos y fondo blanco declarado. Color real, tipografía y movimiento: **no verificado**. |
+| [Parallax](https://parall.ax/) | La franja horizontal de logos que se mueve sola y cómo aparece la sección «Who we WORK with». | La navegación grande y voluminosa, y el uso de emojis. | Franja de píldoras grandes de tecnologías con avance horizontal automático y la etiqueta «→ Con qué trabajo»; encabezado mínimo; iconos en SVG, sin emojis. | Texto y estructura: navegación con varios niveles y submenús y emoji en el banner (confirmados); los logos aparecen duplicados, lo que es coherente con un bucle horizontal. Cómo entra la sección en pantalla: **no verificado**. |

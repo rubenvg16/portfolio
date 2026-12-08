@@ -1,0 +1,10 @@
+# herramientas de diseño (perfiles de Chrome, cachés, capturas)
+.taste-skill/
+.impeccable/
+shots/
+tiles/
+# originales sin optimizar y duplicados (la web usa assets/)
+Imagenes/
+icons/
+CV Rubén Vilarrubia.pdf
+palette-hex.txt
