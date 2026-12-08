@@ -10,7 +10,7 @@
 <meta property="og:description" content="Aplicaciones web con NestJS, Angular y Spring Boot, y desarrollo con IA. Proyectos, experiencia y contacto.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/logo-mark.png" type="image/png">
+<link rel="icon" href="assets/img/logo-mark-clear-96.png" type="image/png">
 <meta name="theme-color" content="#000000">
 <!-- <link rel="canonical" href="https://rubenvg16.github.io/portfolio/"> -->
 <meta name="site-kind" content="other">
@@ -23,7 +23,6 @@
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
 <link rel="stylesheet" href="assets/moments/picture-develops/moment.css">
 <link rel="stylesheet" href="assets/vendor/lenis.css">
 <style>
@@ -46,13 +45,12 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 </head>
 <body>
 <!-- type: service
      deal: hero split (on a black stage with the rvg logo), nav: floating pill + full-screen menu (brief), close type, footer columns, buttons solid, mark: the client's rvg logo
-     moments: picture-develops on the Sobre mí photograph; pinned-chapters in Experiencia; stacked project cards (owner's ask: motion everywhere, after the references) -->
+     moments: picture-develops on the Sobre mí photograph; Experiencia as three alternating chapters (browser frame, print with notes, photo with orbiting tool chips); stacked project cards (owner's ask: motion everywhere, after the references) -->
 
 <div class="loader" aria-hidden="true">
   <div class="loader__logo"><img src="assets/img/logo-hero-640.jpg" alt="" width="640" height="466" loading="lazy"></div>
@@ -64,7 +62,7 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Saltar al contenido</a>
-    <a class="nav__logo" href="#top"><img class="nav__mark" src="assets/img/logo-mark.png" alt="" width="40" height="40"><span>Rubén Villarrubia</span></a>
+    <a class="nav__logo" href="#top"><img class="nav__mark" src="assets/img/logo-mark-clear-192.png" srcset="assets/img/logo-mark-clear-96.png 1x, assets/img/logo-mark-clear-192.png 2x" alt="" width="48" height="48"><span>Rubén Villarrubia</span></a>
     <div class="nav__actions">
       <a class="btn btn--primary" href="mailto:rubenvillarrubiagutierrez@gmail.com">Enviar un email</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__label">Menú</span><span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span></button>
@@ -137,29 +135,59 @@
     </div>
   </section>
 
-  <section class="section" id="experiencia" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="exp-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
+  <section class="section xp" id="experiencia" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="xp__head">
         <h2 id="exp-h" data-split>Experiencia</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Desarrollador web en Bartolomé Consultores</h3>
-            <p>Fuengirola, de marzo a junio de 2025. Desarrollé desde cero Procheck, una aplicación web profesional con NestJS en el servidor y Angular en el cliente.</p>
-            <figure class="mo-pc__visual mo-pc__visual--fit"><span class="mo-pc__blur" aria-hidden="true" style="background-image: url('assets/img/procheck-gestion-900.jpg')"></span><img loading="lazy" src="assets/img/procheck-gestion.jpg" srcset="assets/img/procheck-gestion-900.jpg 900w, assets/img/procheck-gestion.jpg 1800w" sizes="(max-width: 1023px) 92vw, 628px" alt="Panel de gestión de Procheck con la lista de locales y sus checklists" width="1800" height="899"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Camarero en Lizarrán</h3>
-            <p>Fuengirola, de julio a noviembre de 2025. Turnos de sala con mucho volumen: trato directo con clientes, trabajo en equipo y ritmo sostenido.</p>
-            <figure class="mo-pc__visual mo-pc__visual--fit"><span class="mo-pc__blur" aria-hidden="true" style="background-image: url('assets/img/ruben-camisa.jpg')"></span><img loading="lazy" src="assets/img/ruben-camisa.jpg" alt="Rubén sonriendo con camisa celeste en un local lleno de gente" width="445" height="710"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Especialización en desarrollo con IA</h3>
-            <p>Mi foco actual. Trabajo con Spec-Driven Development, subagentes y prompt engineering para planificar, escribir y revisar código con Claude Code y OpenCode.</p>
-            <figure class="mo-pc__visual mo-pc__visual--fit"><span class="mo-pc__blur" aria-hidden="true" style="background-image: url('assets/img/ruben-evento-640.jpg')"></span><img loading="lazy" src="assets/img/ruben-evento.jpg" srcset="assets/img/ruben-evento-640.jpg 640w, assets/img/ruben-evento.jpg 940w" sizes="(max-width: 639px) 92vw, 628px" alt="Rubén sonriendo con una acreditación delante de una pantalla de luces rojas y azules" width="940" height="940"></figure>
-          </li>
-        </ol>
+        <p class="xp__intro" data-rv>Del código de producción a la sala de un restaurante, y ahora al desarrollo con IA.</p>
       </div>
-      <div class="mo-pc__visuals frame"></div>
+      <ol class="xp__list">
+        <li class="xp__item" data-rv-host>
+          <div class="xp__text">
+            <p class="xp__meta" data-rv><span class="xp__num">01</span><span>Mar – Jun 2025</span><span>Fuengirola</span></p>
+            <h3 data-rv>Desarrollador web en Bartolomé Consultores</h3>
+            <p class="xp__desc" data-rv>Desarrollé desde cero Procheck, una aplicación web profesional con NestJS en el servidor y Angular en el cliente.</p>
+            <ul class="xp__tags" data-rv-stagger>
+              <li><img class="ic" loading="lazy" src="assets/icons/nestjs.svg" alt="" width="18" height="18">NestJS</li>
+              <li><img class="ic" loading="lazy" src="assets/icons/angular-icon.svg" alt="" width="17" height="18">Angular</li>
+              <li>Proyecto desde cero</li>
+            </ul>
+          </div>
+          <figure class="xp__media xp__screen" data-speed="-0.04">
+            <div class="xp__shot" data-rv-img><img loading="lazy" src="assets/img/procheck-gestion.jpg" srcset="assets/img/procheck-gestion-900.jpg 900w, assets/img/procheck-gestion.jpg 1800w" sizes="(max-width: 1023px) 92vw, 760px" alt="Panel de gestión de Procheck con la lista de locales y sus checklists" width="1800" height="899"></div>
+          </figure>
+        </li>
+        <li class="xp__item xp__item--flip" data-rv-host>
+          <div class="xp__text">
+            <p class="xp__meta" data-rv><span class="xp__num">02</span><span>Jul – Nov 2025</span><span>Fuengirola</span></p>
+            <h3 data-rv>Camarero en Lizarrán</h3>
+            <p class="xp__desc" data-rv>Turnos de sala con mucho volumen: trato directo con clientes, trabajo en equipo y ritmo sostenido.</p>
+          </div>
+          <figure class="xp__media xp__print">
+            <div class="xp__photo" data-rv-img><img loading="lazy" src="assets/img/ruben-camisa.jpg" alt="Rubén sonriendo con camisa celeste en un local lleno de gente" width="445" height="710" data-source="client" data-subject="Rubén Villarrubia"></div>
+            <ul class="xp__notes" data-rv-stagger>
+              <li><b>Clientes</b>Trato directo en sala</li>
+              <li><b>Equipo</b>Trabajo en equipo en cada turno</li>
+              <li><b>Ritmo</b>Turnos con mucho volumen</li>
+            </ul>
+          </figure>
+        </li>
+        <li class="xp__item" data-rv-host>
+          <div class="xp__text">
+            <p class="xp__meta" data-rv><span class="xp__num">03</span><span>Ahora</span><span>Mi foco actual</span></p>
+            <h3 data-rv>Especialización en desarrollo con IA</h3>
+            <p class="xp__desc" data-rv>Trabajo con Spec-Driven Development, subagentes y prompt engineering para planificar, escribir y revisar código con Claude Code y OpenCode.</p>
+          </div>
+          <figure class="xp__media xp__orbit">
+            <div class="xp__photo" data-rv-img><img loading="lazy" src="assets/img/ruben-evento.jpg" srcset="assets/img/ruben-evento-640.jpg 640w, assets/img/ruben-evento.jpg 940w" sizes="(max-width: 1023px) 80vw, 520px" alt="Rubén sonriendo con una acreditación delante de una pantalla de luces rojas y azules" width="940" height="940" data-source="client" data-subject="Rubén Villarrubia"></div>
+            <span class="xp__chip xp__chip--a" data-speed="-0.08"><img class="ic" loading="lazy" src="assets/icons/claude-icon.svg" alt="" width="20" height="20">Claude Code</span>
+            <span class="xp__chip xp__chip--b" data-speed="0.06"><img class="ic ic-ink" loading="lazy" src="assets/icons/opencode.svg" alt="" width="20" height="20">OpenCode</span>
+            <span class="xp__chip xp__chip--c" data-speed="-0.05">Spec-Driven Development</span>
+            <span class="xp__chip xp__chip--d" data-speed="0.09">Subagentes</span>
+            <span class="xp__chip xp__chip--e" data-speed="-0.1">Prompt engineering</span>
+          </figure>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -304,7 +332,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo" href="#top"><img loading="lazy" class="nav__mark" src="assets/img/logo-mark.png" alt="" width="40" height="40"><span>Rubén Villarrubia</span></a>
+          <a class="nav__logo" href="#top"><span>Rubén Villarrubia</span></a>
           <p class="footer__lede">Desarrollador web en Málaga.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h3>Secciones</h3><ul><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#tecnologias">Tecnologías</a></li><li><a href="#proyectos">Proyectos</a></li></ul></div>

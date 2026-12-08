@@ -138,21 +138,20 @@
     const io = new IntersectionObserver(entries => {
       for (const en of entries) if (en.isIntersecting) {
         const t = en.target;
-        (t.matches('[data-rv-host]') ? t.querySelectorAll('[data-rv-img]') : [t]).forEach(el => el.classList.add('is-in'));
+        (t.matches('[data-rv-host]') ? [t, ...t.querySelectorAll('[data-rv-img]')] : [t]).forEach(el => el.classList.add('is-in'));
         io.unobserve(t);
       }
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
     document.querySelectorAll('.pcard__media').forEach(el => el.setAttribute('data-rv-host', ''));
     document.querySelectorAll('[data-split], [data-rv], [data-rv-stagger], [data-rv-host]').forEach(el => { if (!hero?.contains(el)) io.observe(el); });
   } else {
-    document.querySelectorAll('[data-split], [data-rv], [data-rv-stagger], [data-rv-img]').forEach(el => el.classList.add('is-in'));
+    document.querySelectorAll('[data-split], [data-rv], [data-rv-stagger], [data-rv-img], [data-rv-host]').forEach(el => el.classList.add('is-in'));
   }
 
   /* ------------------------------------------------------------ the scroll loop: header, progress, parallax, cards */
   const bar = document.querySelector('.progress');
   const speeds = [...document.querySelectorAll('[data-speed]')];
   const cards = [...document.querySelectorAll('.pcard')];
-  const mark = document.querySelector('header.nav .nav__mark');
   let lastY = window.scrollY;
   const onScroll = () => {
     const y = window.scrollY, vh = innerHeight;
@@ -167,7 +166,6 @@
     }
     lastY = y;
     if (!motion) return;
-    if (mark) mark.style.transform = `rotate(${((y * 0.12) % 360).toFixed(1)}deg)`;
     for (const el of speeds) {
       const r = el.getBoundingClientRect();
       const mid = r.top + r.height / 2 - vh / 2;
