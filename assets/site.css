@@ -432,8 +432,24 @@ footer.closing h2 { font-size: clamp(44px, 6vw, 96px); line-height: .98; letter-
 
 /* ================================================================ fitting the screens (kept from the checked build) */
 @media (max-width: 639px) {
-  #sobre-mi { --hm: 2; }
   .about__inset { width: 34%; left: var(--s-3); bottom: var(--s-3); }
+}
+
+/* ================================================================ phone pass: no sideways drag, tighter rhythm, media that fits one screen */
+html, body { overflow-x: clip; } /* nothing decorative may widen the page */
+@media (max-width: 639px) {
+  /* the breathing logo stays inside the stage instead of pushing the page sideways */
+  .hero__logo { right: -2%; width: 52%; }
+  /* sections breathe less on a small screen */
+  :root { --padt: 64px; }
+  main > section#experiencia, main > section#proyectos { padding-bottom: 64px; }
+  .projects__head { margin-bottom: var(--s-6); }
+  /* the restaurant photo no longer fills more than a screen */
+  .xp__print .xp__photo { width: 64%; }
+  /* the small capture sits inside the card */
+  .pcard__shot--sm { right: 0; width: 42%; }
+  /* full-width buttons keep their label centred, like the others */
+  .closing .btn { justify-content: center; gap: var(--s-3); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .about__text { font-size: var(--t-body); }
