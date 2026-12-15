@@ -39,9 +39,9 @@
 }
 </style>
 <link rel="stylesheet" href="assets/site.css">
-<!-- motion flags: rv hides what the scroll reveals (only with script and without reduced motion); the intro plays once a session;
+<!-- motion flags: rv hides what the scroll reveals (only with script and without reduced motion);
      rv-safe shows everything if the page script never arrives -->
-<script>(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;d.classList.add('js');if(!r){d.classList.add('rv');try{if(!sessionStorage.getItem('rvg-intro'))d.classList.add('has-loader')}catch(e){}}setTimeout(function(){d.classList.add('rv-safe')},4000)})(document.documentElement)</script>
+<script>(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;d.classList.add('js');if(!r)d.classList.add('rv');setTimeout(function(){d.classList.add('rv-safe')},4000)})(document.documentElement)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
@@ -52,10 +52,6 @@
      deal: hero split (on a black stage with the rvg logo), nav: floating pill + full-screen menu (brief), close type, footer columns, buttons solid, mark: the client's rvg logo
      moments: picture-develops on the Sobre mí photograph; Experiencia as three alternating chapters (browser frame, print with notes, photo with orbiting tool chips); stacked project cards (owner's ask: motion everywhere, after the references) -->
 
-<div class="loader" aria-hidden="true">
-  <div class="loader__logo"><img src="assets/img/logo-hero-640.jpg" alt="" width="640" height="466" loading="lazy"></div>
-  <div class="loader__foot"><span>Rubén Villarrubia</span><span class="loader__count">0</span></div>
-</div>
 <div class="progress" aria-hidden="true"><i></i></div>
 <div class="cursor" aria-hidden="true"><span class="cursor__label">Ver código</span></div>
 

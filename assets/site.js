@@ -80,32 +80,25 @@
     });
   }
 
-  /* ------------------------------------------------------------ the intro */
+  /* ------------------------------------------------------------ the hero's entrance */
+  // No loading screen: the hero plays its own entrance as soon as its fonts and pictures are ready,
+  // so the reveal never uncovers an empty frame or a font swap. It never waits longer than 900ms.
   const hero = document.querySelector('.hero--brand');
+  let heroStarted = false;
   const startHero = () => {
+    if (heroStarted) return;
+    heroStarted = true;
     hero?.classList.add('is-in');
     hero?.querySelectorAll('[data-split], [data-rv]').forEach(el => el.classList.add('is-in'));
   };
-  if (root.classList.contains('has-loader') && motion) {
-    try { sessionStorage.setItem('rvg-intro', '1'); } catch (e) {}
-    lenis?.stop();
-    const count = document.querySelector('.loader__count');
-    const t0 = performance.now(), dur = 1500;
-    const tick = now => {
-      const p = Math.min(1, (now - t0) / dur);
-      if (count) count.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * 100));
-      if (p < 1) requestAnimationFrame(tick);
-      else {
-        root.classList.add('is-loaded');
-        setTimeout(startHero, 350);
-        setTimeout(() => { lenis?.start(); root.classList.remove('has-loader'); }, 1000);
-      }
-    };
-    requestAnimationFrame(tick);
-  } else {
-    root.classList.remove('has-loader');
-    requestAnimationFrame(() => requestAnimationFrame(startHero));
-  }
+  const heroReady = [
+    document.fonts?.ready,
+    ...[...(hero?.querySelectorAll('img') ?? [])].map(img => img.decode?.().catch(() => {}))
+  ];
+  Promise.race([
+    Promise.all(heroReady),
+    new Promise(resolve => setTimeout(resolve, 900))
+  ]).then(() => requestAnimationFrame(() => requestAnimationFrame(startHero)));
 
   /* ------------------------------------------------------------ split headings into words */
   const splitWords = el => {
