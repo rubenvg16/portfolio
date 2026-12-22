@@ -60,7 +60,7 @@
     <a class="skip-link" href="#top">Saltar al contenido</a>
     <a class="nav__logo" href="#top"><img class="nav__mark" src="assets/img/logo-mark-clear-192.png" srcset="assets/img/logo-mark-clear-96.png 1x, assets/img/logo-mark-clear-192.png 2x" alt="" width="48" height="48"><span>Rubén Villarrubia</span></a>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:rubenvillarrubiagutierrez@gmail.com">Enviar un email</a>
+      <button class="btn btn--primary copy" type="button" data-copy="rubenvillarrubiagutierrez@gmail.com"><svg class="copy__ic" viewBox="0 0 20 20" aria-hidden="true"><g class="copy__a"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></g><path class="copy__b" d="m4 10.5 4 4 8-9"/></svg><span class="copy__t" data-done="Copiado"><span>Copiar correo</span></span></button>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__label">Menú</span><span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
@@ -78,7 +78,7 @@
         </ul>
       </nav>
       <div class="fs-menu__foot">
-        <a class="link" href="mailto:rubenvillarrubiagutierrez@gmail.com">rubenvillarrubiagutierrez@gmail.com</a>
+        <div class="fs-menu__mail"><span class="mail">rubenvillarrubiagutierrez@gmail.com</span><button class="btn btn--secondary copy" type="button" data-copy="rubenvillarrubiagutierrez@gmail.com" aria-label="Copiar el correo"><svg class="copy__ic" viewBox="0 0 20 20" aria-hidden="true"><g class="copy__a"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></g><path class="copy__b" d="m4 10.5 4 4 8-9"/></svg><span class="copy__t" data-done="Copiado"><span>Copiar</span></span></button></div>
         <div class="fs-menu__social">
           <a class="social" href="https://www.linkedin.com/in/ruben-villarrubia-gutierrez-0725a4302/" target="_blank" rel="noopener" aria-label="LinkedIn"><img class="ic" loading="lazy" src="assets/icons/linkedin-icon.svg" alt="" width="22" height="22"><span>LinkedIn</span></a>
           <a class="social" href="https://github.com/rubenvg16" target="_blank" rel="noopener" aria-label="GitHub"><img class="ic ic-ink" loading="lazy" src="assets/icons/github-icon.svg" alt="" width="22" height="22"><span>GitHub</span></a>
@@ -105,7 +105,7 @@
         <figure class="hero__portrait" data-depth="-10">
           <img src="assets/img/ruben-retrato.jpg" srcset="assets/img/ruben-retrato-640.jpg 640w, assets/img/ruben-retrato.jpg 1173w" sizes="(max-width: 639px) 50vw, 320px" alt="Rubén Villarrubia sonriendo, con sudadera azul marino y una acreditación al cuello" width="1173" height="1253" data-source="client" data-subject="Rubén Villarrubia">
         </figure>
-        <a class="hero__chip" href="#proyectos"><span class="ly-live">Último proyecto · 2025</span><strong>Procheck, con NestJS y Angular</strong></a>
+        <a class="hero__chip" href="#proyectos"><span class="ly-live">Último proyecto · 2026</span><strong>NX5 Control Panel, con Node.js</strong></a>
       </div>
     </div></div>
     <div class="hero__cue" aria-hidden="true"><i></i></div>
@@ -241,12 +241,91 @@
     <div class="wrap">
       <div class="projects__head">
         <h2 id="proy-h" class="projects__title" data-split>Proyectos</h2>
-        <p class="projects__intro" data-rv>Dos aplicaciones completas, de la base de datos a la interfaz, con el código abierto en GitHub.</p>
+        <p class="projects__intro" data-rv>Cuatro aplicaciones completas, de los datos a la pantalla, y cómo funciona cada una por dentro.</p>
       </div>
       <div class="pcards">
-        <div class="pcard" role="group" aria-labelledby="p1-h" style="--tone: #6a1e1e">
+        <div class="pcard" role="group" aria-labelledby="p3-h" style="--tone: #5a1c30">
           <div class="pcard__top">
             <span class="pcard__num">01</span>
+            <h3 id="p3-h" class="pcard__name">NX5 Control</h3>
+            <span class="pcard__meta">2026 · Equipo NX5</span>
+          </div>
+          <div class="pcard__body">
+            <div class="pcard__text">
+              <p>El panel privado de un equipo de League of Legends: tareas, calendario, documentos y avisos en un solo sitio.</p>
+              <ul class="pcard__facts">
+                <li>Los cambios llegan a todos sin recargar</li>
+                <li>Entrada con Google, solo con invitación</li>
+                <li>Recordatorios en el móvil</li>
+              </ul>
+              <ul class="pcard__stack" aria-label="Tecnologías de NX5 Control">
+                <li><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="18" height="18" loading="lazy">Node.js 24</li>
+                <li><img class="ic" src="assets/icons/javascript.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
+                <li>SQLite</li>
+                <li>Web Push</li>
+              </ul>
+              <a class="btn btn--primary" data-magnetic href="https://github.com/rubenvg16/NX5ControlPanel" target="_blank" rel="noopener">Ver el código de NX5<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            </div>
+            <div class="pcard__media">
+              <a class="pcard__shot" href="https://github.com/rubenvg16/NX5ControlPanel" target="_blank" rel="noopener" data-bubble="Ver código" aria-label="NX5 Control en GitHub">
+                <img src="assets/img/nx5-tareas.jpg" srcset="assets/img/nx5-tareas-900.jpg 900w, assets/img/nx5-tareas.jpg 1800w" sizes="(max-width: 1023px) 92vw, 780px" alt="Tablón de tareas de NX5 Control Panel con las columnas Pendiente, En curso y Hecha" width="1800" height="899" loading="lazy">
+              </a>
+              <div class="pcard__shot pcard__shot--sm" data-speed="0.08" aria-hidden="true">
+                <img src="assets/img/nx5-calendario-900.jpg" srcset="assets/img/nx5-calendario-400.jpg 400w, assets/img/nx5-calendario-900.jpg 900w" sizes="(max-width: 1023px) 44vw, 360px" alt="" width="900" height="449" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="pcard__how">
+            <p class="pcard__how-t">Cómo funciona</p>
+            <ol class="pcard__flow pcard__flow--live">
+              <li><strong>Una persona</strong><span>Mueve una tarea</span></li>
+              <li><strong>Node.js</strong><span>Guarda en SQLite y avisa</span></li>
+              <li><strong>Todo el equipo</strong><span>Lo ve al momento</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></li>
+            </ol>
+          </div>
+        </div>
+        <div class="pcard" role="group" aria-labelledby="p4-h" style="--tone: #7a231c">
+          <div class="pcard__top">
+            <span class="pcard__num">02</span>
+            <h3 id="p4-h" class="pcard__name">Overlay LoL</h3>
+            <span class="pcard__meta">2026 · Proyecto personal</span>
+          </div>
+          <div class="pcard__body">
+            <div class="pcard__text">
+              <p>Convierte una partida de League of Legends en una retransmisión: oculta la interfaz del juego y dibuja encima un marcador propio, listo para OBS.</p>
+              <ul class="pcard__facts">
+                <li>Marcador, avisos, oro y picks y bans</li>
+                <li>Pantalla de realización con atajos</li>
+                <li>Solo API locales de Riot</li>
+              </ul>
+              <ul class="pcard__stack" aria-label="Tecnologías de Overlay LoL">
+                <li><img class="ic ic-light" src="assets/icons/electron-icon.svg" alt="" width="18" height="18" loading="lazy">Electron</li>
+                <li><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="18" height="18" loading="lazy">Node.js</li>
+                <li><img class="ic" src="assets/icons/javascript.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li>
+                <li>OBS</li>
+              </ul>
+            </div>
+            <div class="pcard__media">
+              <div class="pcard__shot">
+                <img src="assets/img/overlay-cerca.jpg" srcset="assets/img/overlay-cerca-900.jpg 900w, assets/img/overlay-cerca.jpg 1800w" sizes="(max-width: 1023px) 92vw, 780px" alt="Marcador del overlay con un aviso de pentakill" width="1800" height="899" loading="lazy">
+              </div>
+              <div class="pcard__shot pcard__shot--sm" data-speed="0.08" aria-hidden="true">
+                <img src="assets/img/overlay-draft-900.jpg" srcset="assets/img/overlay-draft-400.jpg 400w, assets/img/overlay-draft-900.jpg 900w" sizes="(max-width: 1023px) 44vw, 360px" alt="" width="900" height="449" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="pcard__how">
+            <p class="pcard__how-t">Cómo funciona</p>
+            <ol class="pcard__flow pcard__flow--layers">
+              <li><strong>Partida</strong><span>API locales de Riot</span></li>
+              <li><strong>Overlay</strong><span>Electron y Node.js</span></li>
+              <li><strong>Emisión</strong><span>OBS lo junta todo</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="pcard" role="group" aria-labelledby="p1-h" style="--tone: #6a1e1e">
+          <div class="pcard__top">
+            <span class="pcard__num">03</span>
             <h3 id="p1-h" class="pcard__name">Procheck</h3>
             <span class="pcard__meta">2025 · Bartolomé Consultores</span>
           </div>
@@ -262,7 +341,7 @@
                 <li><img class="ic" src="assets/icons/nestjs.svg" alt="" width="18" height="18" loading="lazy">NestJS 11</li>
                 <li><img class="ic" src="assets/icons/angular-icon.svg" alt="" width="18" height="18" loading="lazy">Angular 19</li>
                 <li><img class="ic ic-light" src="assets/icons/mysql-icon.svg" alt="" width="18" height="18" loading="lazy">MySQL</li>
-                <li><img class="ic ic-light" src="assets/icons/prisma.svg" alt="" width="18" height="18" loading="lazy">Prisma</li>
+                <li>TypeORM</li>
                 <li><img class="ic" src="assets/icons/tailwindcss-icon.svg" alt="" width="18" height="18" loading="lazy">Tailwind CSS</li>
               </ul>
               <a class="btn btn--primary" data-magnetic href="https://github.com/rubenvg16/Procheck" target="_blank" rel="noopener">Ver el código de Procheck<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -276,16 +355,25 @@
               </div>
             </div>
           </div>
+          <div class="pcard__how">
+            <p class="pcard__how-t">Cómo funciona</p>
+            <ol class="pcard__flow pcard__flow--checks">
+              <li><strong>Se crea la lista</strong><span>Panel en Angular</span></li>
+              <li><strong>Se guarda</strong><span>NestJS y MySQL</span></li>
+              <li><strong>El local la rellena</strong><span>Su propia app</span></li>
+              <li><strong>Se consulta</strong><span>Por local y fecha</span></li>
+            </ol>
+          </div>
         </div>
         <div class="pcard" role="group" aria-labelledby="p2-h" style="--tone: #8a2a22">
           <div class="pcard__top">
-            <span class="pcard__num">02</span>
+            <span class="pcard__num">04</span>
             <h3 id="p2-h" class="pcard__name">TechFinder Pro</h3>
             <span class="pcard__meta">Proyecto personal</span>
           </div>
           <div class="pcard__body">
             <div class="pcard__text">
-              <p>Buscador que compara precios de productos tecnológicos en eBay, Amazon y Google Shopping desde una sola búsqueda.</p>
+              <p>Buscador que compara precios de productos tecnológicos en eBay y Google Shopping desde una sola búsqueda.</p>
               <ul class="pcard__facts">
                 <li>Tabla de precios lado a lado e historial</li>
                 <li>Alertas por email cuando un precio baja</li>
@@ -309,6 +397,14 @@
               </div>
             </div>
           </div>
+          <div class="pcard__how">
+            <p class="pcard__how-t">Cómo funciona</p>
+            <ol class="pcard__flow pcard__flow--race">
+              <li><strong>Una búsqueda</strong><span>Redis, si ya se hizo</span></li>
+              <li class="pcard__lanes"><strong>eBay</strong><strong>Google Shopping</strong><strong>Catálogos de prueba</strong></li>
+              <li><strong>Precios juntos</strong><span>En una sola tabla</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </div>
@@ -323,7 +419,7 @@
         <h2 id="close-h" data-split>Contacto para entrevistas</h2>
         <p data-rv>Si buscas un desarrollador web junior con NestJS, Angular o Spring Boot, escríbeme y te envío lo que necesites.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" data-rv href="mailto:rubenvillarrubiagutierrez@gmail.com">Enviar un email<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="mailbox" data-rv><span class="mail mailbox__mail">rubenvillarrubiagutierrez<wbr>@gmail.com</span><button class="btn btn--primary copy" type="button" data-copy="rubenvillarrubiagutierrez@gmail.com"><svg class="copy__ic" viewBox="0 0 20 20" aria-hidden="true"><g class="copy__a"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></g><path class="copy__b" d="m4 10.5 4 4 8-9"/></svg><span class="copy__t" data-done="Copiado"><span>Copiar correo</span></span></button></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -344,6 +440,8 @@
     </div>
   </div>
 </footer>
+
+<p class="sr-copy" role="status" id="copy-status"></p>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>

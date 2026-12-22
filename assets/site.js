@@ -229,3 +229,28 @@
     el.addEventListener('pointerleave', () => { el.classList.remove('is-pulled'); el.style.translate = ''; });
   });
 })();
+
+/* the address is copied, never handed to a mail app */
+(() => {
+  const status = document.getElementById('copy-status');
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* blocked or not https: the old way */ }
+    const t = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+    t.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(t); t.select();
+    const ok = document.execCommand('copy'); t.remove();
+    return ok;
+  };
+  document.querySelectorAll('[data-copy]').forEach(b => {
+    let timer;
+    b.addEventListener('click', async () => {
+      const ok = await copy(b.dataset.copy);
+      b.focus({ preventScroll: true });
+      status.textContent = '';
+      requestAnimationFrame(() => { status.textContent = ok ? 'Correo copiado' : 'No se ha podido copiar. El correo es ' + b.dataset.copy; });
+      if (!ok) return;
+      b.classList.add('is-copied');
+      clearTimeout(timer); timer = setTimeout(() => b.classList.remove('is-copied'), 2000);
+    });
+  });
+})();
