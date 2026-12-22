@@ -494,30 +494,40 @@ footer.closing h2 { font-size: clamp(44px, 6vw, 96px); line-height: .98; letter-
 .footer__col .ic-ink { filter: invert(1); }
 .closing .nav__logo { font-size: 22px; }
 
-/* the address in plain sight, with a button that copies it */
+/* the address in plain sight; pressing it copies it. The label rolls up to "Copiado" and the sheets become a tick */
 .mail { user-select: all; overflow-wrap: anywhere; }
-.copy { gap: var(--s-2); }
-.copy__ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.copy__b { stroke-dasharray: 20; stroke-dashoffset: 20; }
+.copy { cursor: pointer; }
+.swap { display: inline-grid; overflow: hidden; line-height: 1.4; }
+.swap > span { grid-area: 1 / 1; transition: transform 420ms cubic-bezier(.22,1,.36,1), opacity 200ms; }
+.swap > span:last-child { transform: translateY(110%); opacity: 0; }
+.copy.is-copied .swap > span:first-child { transform: translateY(-110%); opacity: 0; }
+.copy.is-copied .swap > span:last-child { transform: none; opacity: 1; }
+.copy__ic { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .copy__a { transition: opacity 150ms; }
+.copy__b { stroke-dasharray: 20; stroke-dashoffset: 20; }
 .copy.is-copied .copy__a { opacity: 0; }
-.copy.is-copied .copy__b { stroke-dashoffset: 0; transition: stroke-dashoffset 280ms cubic-bezier(.22,1,.36,1); }
-.copy__t { display: inline-grid; text-align: center; }
-.copy__t::after { content: attr(data-done); }
-.copy__t::after, .copy__t > span { grid-area: 1 / 1; }
-.copy__t::after, .copy.is-copied .copy__t > span { visibility: hidden; }
-.copy.is-copied .copy__t::after { visibility: visible; }
-.mailbox { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding: var(--s-4) var(--s-4) var(--s-4) var(--s-6); border-radius: 999px; background: rgba(10,6,6,.42); border: 1px solid rgba(244,236,232,.2); }
-.mailbox__mail { font-size: clamp(20px, 2.3vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
-.mailbox .btn { height: 56px; padding-inline: var(--s-6); flex: none; }
-.fs-menu__mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
-.fs-menu__mail .btn { border-radius: 999px; }
+.copy.is-copied .copy__b { stroke-dashoffset: 0; transition: stroke-dashoffset 320ms 80ms cubic-bezier(.22,1,.36,1); }
+
+.mailbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); width: 100%; min-height: clamp(64px, 3vw + 40px, 88px); padding: var(--s-3) var(--s-7); border: 0; border-radius: 999px;
+  background: var(--p-action); color: var(--p-action-ink); text-align: left; font: 400 clamp(20px, 2.1vw, 32px)/1.2 var(--font-display); letter-spacing: -.02em; transition: background-color 200ms, color 200ms; }
+footer.closing { height: auto; max-height: none; min-height: 100svh; }
+footer.closing > .wrap { height: auto; min-height: inherit; grid-template-rows: minmax(min-content, 1fr) auto; } /* on a short screen the links never climb onto the bar */
+.mailbar__mail { min-width: 0; overflow-wrap: anywhere; }
+.mailbar__do { display: inline-flex; align-items: center; gap: var(--s-3); flex: none; font: 500 var(--t-body)/1 var(--font-text); letter-spacing: 0; }
+.mailbar__do .swap { justify-items: end; }
+.mailbar__do .copy__ic { width: 24px; height: 24px; }
+.mailbar:active { transform: scale(.992); }
+@media (hover: hover) and (pointer: fine) { .mailbar:hover { background: var(--p-ink); color: var(--p-bg); } }
+
+.fs-menu__mail { display: flex; align-items: center; gap: var(--s-2); }
+.copy--icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 20px; transition: background-color 200ms; }
+@media (hover: hover) and (pointer: fine) { .copy--icon:hover { background: rgba(244,236,232,.12); } }
 .sr-copy { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 767px) {
-  .mailbox { flex-direction: column; align-items: stretch; border-radius: 24px; padding: var(--s-5); }
-  .mailbox__mail { text-align: center; }
+@media (max-width: 639px) {
+  .mailbar { min-height: 60px; padding: var(--s-3) var(--s-5); gap: var(--s-3); font-size: clamp(13px, 3.95vw, 20px); letter-spacing: -.01em; }
+  .mailbar__do .swap { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .copy__a, .copy.is-copied .copy__b { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .swap > span, .copy__a, .copy.is-copied .copy__b, .mailbar { transition: none; } }
 
 /* ================================================================ magnetic buttons settle back smoothly */
 [data-magnetic] { transition: translate 500ms cubic-bezier(.22,1,.36,1), transform 500ms cubic-bezier(.22,1,.36,1), background-color var(--m-in, 150ms) var(--ease), color var(--m-in, 150ms) var(--ease), border-color var(--m-in, 150ms) var(--ease); }
